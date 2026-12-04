@@ -1,47 +1,33 @@
 {
-  "version": 2,
   "skills": {
     "acp-connector": {
-      "source": "galiprandi/skills",
-      "sourceType": "github",
+      "commit": "ba67d5df578003f7cd9d944e963ac07f7d5b9d0a",
+      "computedHash": "c5526393cc3e52a4a4916aef3816f940d9bd8ea21ae0a2c821e17851e05ddd46",
       "skillPath": "acp-connector/SKILL.md",
-      "computedHash": "67feb689c1f4d89089a87185410fcc790f51a54c9f7914ac2e1d5d3fcc50bc07",
-      "commit": "0bae56c909bbe52d8c057cabe5f287b809b85cd9"
+      "source": "galiprandi/skills",
+      "sourceType": "github"
     },
     "agent-desk": {
-      "source": "galiprandi/skills",
-      "sourceType": "github",
+      "commit": "ba67d5df578003f7cd9d944e963ac07f7d5b9d0a",
+      "computedHash": "55a30a76097a84575dc2020321be0e36d09083f9be77d23f6d7f8be04dcc4108",
       "skillPath": "agent-desk/SKILL.md",
-      "computedHash": "fcaba34d6aecd1193a7db9bf16670e7addb60ef3acbd1a4552b4180e25caef63",
-      "commit": "0bae56c909bbe52d8c057cabe5f287b809b85cd9"
-    },
-    "android-automation": {
       "source": "galiprandi/skills",
-      "sourceType": "github",
-      "skillPath": "android-automation/SKILL.md",
-      "computedHash": "aa4ff988f338b8c4c3b3efd7ac57fa00afc8dcd678c2590f0f11dad0ef6da357",
-      "commit": "0bae56c909bbe52d8c057cabe5f287b809b85cd9"
-    },
-    "autogen": {
-      "source": "galiprandi/skills",
-      "sourceType": "github",
-      "skillPath": "autogen/SKILL.md",
-      "computedHash": "3786a1a33ea1284b75510ac77b6517da3f57a2aa9d160f92733570fb810c9668",
-      "commit": "0bae56c909bbe52d8c057cabe5f287b809b85cd9"
+      "sourceType": "github"
     },
     "browser-automation": {
-      "source": "galiprandi/skills",
-      "sourceType": "github",
+      "commit": "ba67d5df578003f7cd9d944e963ac07f7d5b9d0a",
+      "computedHash": "ce71b58b1b8042c7c113b4ab6f511ef7fbddfcf507273382fdda866db0a320c9",
       "skillPath": "browser-automation/SKILL.md",
-      "computedHash": "a7760b4e441eae8c4a0e1b7a8c6c224beae88f705a42f47c62e351ae1d3641ea",
-      "commit": "0bae56c909bbe52d8c057cabe5f287b809b85cd9"
+      "source": "galiprandi/skills",
+      "sourceType": "github"
     },
     "remote-desktop": {
-      "source": "galiprandi/skills",
-      "sourceType": "github",
+      "commit": "ba67d5df578003f7cd9d944e963ac07f7d5b9d0a",
+      "computedHash": "ad57f962fbda50d177be6e369a4f766a8295a184b35984294c089f9325894112",
       "skillPath": "remote-desktop/SKILL.md",
-      "computedHash": "c75b3cb53ec72b54fa28177cb0f692aa395e723a01d67d07bbd18e6eb08b7899",
-      "commit": "0bae56c909bbe52d8c057cabe5f287b809b85cd9"
+      "source": "galiprandi/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

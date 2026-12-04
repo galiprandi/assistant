@@ -1,12 +1,12 @@
 # assistant
 
-A **self-contained home for your AI agent**. Bring your own agent (anything that speaks [ACP](https://agentclientprotocol.com/) and can run shell commands) — this repo gives it an identity, a real browser, task management, and session continuity. Optionally bridge it to Telegram or Discord so you can chat from your phone.
+A **personal AI assistant that adapts to whatever you need**. Bring your own agent (anything that speaks [ACP](https://agentclientprotocol.com/) and can run shell commands), this repo is its home. It starts as a blank but curious assistant and shapes itself around your life: finding a job, running your business, keeping up with friends, training, whatever you bring to it, now or months later.
 
 Powered by your agent + [acp-connector](https://github.com/galiprandi/acp-connector) (optional Telegram/Discord bridge) + [agent-browser](https://github.com/vercel-labs/agent-browser) (browser automation).
 
-## Create a new agent
+## Create your assistant
 
-You need an agent that can run shell commands and speaks ACP. That's the only requirement — the agent does the install.
+You need an agent that can run shell commands and speaks ACP. That's the only requirement, the agent does the install.
 
 **Paste this to your agent:**
 
@@ -17,20 +17,29 @@ Install a personal assistant following https://raw.githubusercontent.com/galipra
 The agent will:
 
 1. Verify Node ≥22 and git (and install them with your permission if missing)
-2. Ask you for a folder name and clone the repo there — no fork needed
-3. Create `AGENTS.md`, install the browser, and ask your assistant's name
-4. Run the onboarding right there — it asks who you are, what you want, and which apps to connect
+2. Get the repo as **your private copy**, via GitHub template (born private, no link to upstream) or clone + remove the original remote, then suggest pushing to your GitHub as private
+3. Install the browser and the pinned skills
+4. Hand off, the rest happens inside
 
-> Each assistant is just a folder. Clone as many as you want with different names — separate browser, separate bots, separate data. No collision.
+Then you open the folder with your agent, and the assistant wakes up: it reads its state, sees everything is undefined, and starts a conversation, not a form. It asks what you need it for, researches what it can, proposes how to help, and you name it.
+
+> Each assistant is just a folder. Create as many as you want, separate browser, separate bots, separate data. No collision.
+
+## How it works
+
+- **Activities**, anything you need is an "activity": your job search, your pizzeria, your clients. Activating one means the agent researches your own apps first, then how it's done well in the world, then validates with a few questions, never a 20-question form. Activities accumulate; new ones activate any time, even mid-conversation.
+- **It learns how to talk**, to you, to your clients, to your friends, and as you. Every correction you make is remembered, dated, per audience.
+- **Voice or text**, if you send voice messages, it adapts (via the Telegram/Discord bridge).
+- **Your data stays yours**, everything runs locally in the folder. Sessions in `.browser-profile/`, credentials in `.env`, all gitignored.
 
 ## What you get
 
-- **Agent-agnostic** — works with any ACP-compatible agent; the repo is the identity, the agent is replaceable
-- **Telegram/Discord control (optional)** — chat with your agent from anywhere via [acp-connector](https://github.com/galiprandi/acp-connector), or just use your IDE/CLI
-- **Browser automation** — the agent operates a real Chromium browser (Gmail, WhatsApp, LinkedIn, and more)
-- **Task management** — built-in dashboard with tasks, events, sessions, and search (agent-desk)
-- **Self-contained** — everything lives in this repo, no external services required
-- **Container-ready** — package it in Docker, deploy to Coolify, run multiple isolated agents
+- **Agent-agnostic**, works with any ACP-compatible agent; the repo is the identity, the agent is replaceable
+- **Telegram/Discord control (optional)**, chat from your phone, text or voice, via [acp-connector](https://github.com/galiprandi/acp-connector)
+- **Browser automation**, the agent operates a real Chromium browser (Gmail, WhatsApp, LinkedIn, and more)
+- **Task management**, built-in dashboard with tasks, events, sessions (agent-desk)
+- **Runs anywhere**, your own machine with a screen, or a remote container (Docker, Coolify): the agent detects its environment and adapts how it handles logins and confirmations
+- **Portable**, migrating is copying four things: `.agents/`, `.browser-profile/`, `AGENTS.md`, `.env`
 
 ## Launch
 
@@ -41,221 +50,60 @@ cd assistant
 your-agent        # or any other ACP-compatible CLI
 ```
 
-The agent reads `AGENTS.md` — that's its identity, skills, and rules. The folder is the assistant's home; whoever runs there becomes the assistant.
+The agent reads `AGENTS.md`, its state, its doctrine, its memory. The folder is the assistant's home; whoever runs there becomes the assistant.
 
 ## Connect to Telegram or Discord (optional)
 
-The onboarding offers this at the end — or just ask your agent anytime: *"connect me to Telegram"*. The agent opens Telegram Web or the Discord Developer Portal **in its own browser** and prefers logins that complete on your phone (e.g. WhatsApp links by an 8-char code you type on your phone — no screen needed), you only handle the phone side, and it obtains the bot token and writes `acp-connector.jsonc` (gitignored — contains bot tokens) itself. Zero manual screen steps.
-
-To run the bridge manually:
+The onboarding offers this, or just ask anytime: *"connect me to Telegram"*. The agent drives the whole flow in its own browser: you only log in, it creates the bot, captures the token and writes `acp-connector.jsonc` itself. Voice messages supported both ways.
 
 ```bash
 npm run connect        # bridge in the foreground
-npm run connect:setup  # acp-connector wizard (terminal alternative)
+npm run daemon         # always-on via pm2 (survives reboots)
 ```
-
-acp-connector also supports routines (named reusable prompts), cron jobs, and an optional HTTP API — see its README for details.
-
-## Always-on (optional)
-
-Keep the bridge running 24/7 as a daemon — survives reboots:
-
-```bash
-npm run daemon         # pm2 start + save (via npx)
-npx pm2 startup        # one-time: installs the OS service (systemd/launchd/schtasks)
-```
-
-Manage it with `npm run daemon:logs` and `npm run daemon:stop`.
 
 ## Commands
 
 ```
 npm run connect        Bridge to Telegram/Discord via acp-connector
 npm run daemon         Run the bridge always-on via pm2
-npm run update         Pull repo updates (git pull) + update skills
+npm run update         Update pinned skills (npx skills update -y)
 ```
 
-## Architecture
+**There is no upstream sync.** Once installed, the repo is yours and diverges by design, your assistant rewrites itself as it learns. The only update channel is the skills system: `npm run update` refreshes the pinned upstream skills (browser-automation and friends) without touching anything your assistant learned or wrote.
 
-```
-┌─────────────────── Your machine / container ──────────────────┐
-│                                                                │
-│  Your agent CLI (any ACP-compatible agent)                     │
-│     │                                                          │
-│     ▼                                                          │
-│  ┌──────────────────────────────────────────────────────────┐ │
-│  │  Any ACP-compatible agent                                │ │
-│  │                                                          │ │
-│  │  Reads AGENTS.md → knows its identity & function         │ │
-│  │                                                          │ │
-│  │  ┌──────────────┐  ┌──────────────┐                      │ │
-│  │  │ browser-     │  │ agent-desk   │                      │ │
-│  │  │ automation   │  │ (task/event  │                      │ │
-│  │  │ (browser)    │  │  dashboard)  │                      │ │
-│  │  └──────┬───────┘  └──────┬───────┘                      │ │
-│  │         │                 │                              │ │
-│  │         ▼                 ▼                              │ │
-│  │  ┌─────────────┐  ┌──────────────┐                       │ │
-│  │  │ Chromium    │  │ agent-desk   │                       │ │
-│  │  │ (Playwright │  │ (IndexedDB)  │                       │ │
-│  │  │  -cli)      │  │              │                       │ │
-│  │  │ Tabs:       │  │ tasks        │                       │ │
-│  │  │  Gmail      │  │ events       │                       │ │
-│  │  │  WhatsApp   │  │ sessions     │                       │ │
-│  │  │  LinkedIn   │  │ links        │                       │ │
-│  │  │  etc.       │  │ search       │                       │ │
-│  │  └─────────────┘  └──────────────┘                       │ │
-│  └──────────────────────────────────────────────────────────┘ │
-│                                                                │
-│  Optional: npm run connect / daemon                            │
-│     │                                                          │
-│     ▼                                                          │
-│  ┌──────────────────┐      ┌──────────────┐                    │
-│  │  acp-connector   │ ───▶ │  Telegram /  │                    │
-│  │  (spawned agent  │      │  Discord     │                    │
-│  │   via ACP)       │ ◀─── │  bots        │                    │
-│  └──────────────────┘      └──────────────┘                    │
-│                                                                │
-│  acp-connector.jsonc     ← bot tokens (gitignored)            │
-│  .browser-profile/       ← browser sessions (gitignored)      │
-│  .assistant/             ← local state (gitignored)           │
-└────────────────────────────────────────────────────────────────┘
-         ↑                                          ↑
-         │                                          │
-    Your terminal/IDE                           Your phone
-                                              (Telegram/Discord)
-```
+## Optional capabilities
 
-## Skills
-
-### Installed from `galiprandi/skills` (maintained)
-
-- **browser-automation** — control a browser via agent-browser (navigate, fill forms, read content, call internal site APIs)
-- **agent-desk** — dashboard with sync API for tasks, events, sessions, and config
-- **android-automation** — control an Android device via adb
-
-> **Security invariant:** agents must always use the repo's own
-> `browser-automation` script (`node .agents/skills/browser-automation/scripts/browser.js`)
-> and `android-automation` for device tasks — never the agent harness's
-> built-in browser/emulator. That keeps every session cookie inside this
-> repo's `.browser-profile/`, so credentials never leak outside the agent's
-> self-contained perimeter.
-
-### Repo-local
-
-- **setup** — first-run onboarding (not published, lives only in this repo)
-- **communication** — writing/sending as you: style profile + draft → approve → send → verify → follow-up pipeline
-- **learned skills** — the agent creates new skills under `.agents/skills/` when it discovers repeatable routines or you mention a recurring activity, capturing the steps and your preferences
-
-## Updating
-
-```bash
-npm run update
-```
-
-This runs `git pull` (your clone tracks the upstream repo) and updates skills to their latest versions — all in one command. Your `## Agent Profile` section in `AGENTS.md`, `acp-connector.jsonc`, and personal data are never touched upstream, so merges stay clean. If `AGENTS.md` changed, review the `## What's new` section.
-
-### Manual updates
-
-```bash
-# Update skills only
-npx skills update -y
-
-# Restore skills from lock file (after a fresh clone)
-npx skills experimental_install -y
-```
-
-## Customization
-
-### Change the agent-desk URL
-
-If you deploy your own agent-desk instance, update the URL in:
-- `AGENTS.md` (the agent-desk skill section)
-- `.agents/skills/agent-desk/SKILL.md` (if you want to override the default)
-
-### Add more skills
-
-```bash
-npx skills add <github-owner>/<repo> --skill <skill-name> -y
-```
-
-This updates `skills-lock.json` automatically.
-
-### Reconfigure the agent
-
-Edit the `## Agent Profile` section of your `AGENTS.md` — upstream updates never touch it. When `AGENTS.md` changes upstream, review the `## What's new` section after `npm run update`.
-
-To start fresh: reset the profile section to its placeholders, or re-run the `setup` skill.
-
-### Switch agents
-
-Nothing to reconfigure — run a different agent CLI in the directory and it picks up the same `AGENTS.md` identity. For the chat bridge, edit `agentCmd` in `acp-connector.jsonc`.
-
-## Container deployment
-
-Each agent runs as an isolated container with its own browser, its own data, and its own bots. Deploy to Coolify, Docker Compose, or any container platform.
-
-**What persists (mount as a volume):**
-- `.browser-profile/` — browser sessions (cookies, localStorage, IndexedDB → includes agent-desk data)
-- `agent-browser.json` — browser contract (auto-created by the wrapper on first run: per-repo daemon namespace + `.browser-profile/` path — see below)
-- `acp-connector.jsonc` — bridge config (bot tokens), if using Telegram/Discord
-- Your agent's own session/config dirs (inside its own config home)
-
-**Why `agent-browser.json` matters (multi-agent setups):** agent-browser isolates its daemon per *namespace*. The wrapper sets the namespace to the repo folder name — without it, every repo would share the single "default" daemon socket and end up driving whichever browser is already running (a different agent's profile, logins and all). The file (auto-created on first `browser.js` run from `scripts/agent-browser.template.json`) gives each repo its own daemon socket, its own `.browser-profile`, downloads and screenshots folders. Never delete it.
-
-
-**What's configured per-agent:**
-- The agent CLI you install and its auth — that's your agent's concern, not this repo's
-
-Multiple agents = multiple containers, same image, different volumes. No collision.
+Core stays lean. Capabilities like Android phone control aren't shipped, they're listed in `CAPABILITIES.md` with their triggers and install commands, and the agent installs them when you actually ask for them.
 
 ## Data and privacy
 
-- **`AGENTS.md`** — tracked (it's the template); your personal data lives only in `## Agent Profile`. Setup asks how to handle privacy: keep the repo private (recommended) or accept the profile is public if you push
-- **`acp-connector.jsonc`** — Telegram/Discord bot tokens, gitignored
-- **`.browser-profile/`** — browser sessions, gitignored
-- **agent-desk data** lives in IndexedDB, scoped to the browser profile
-- **No backend** — everything is local or static
-- **No telemetry** — the repo doesn't phone home
-- **Setup runs a security validation** — verifies `.gitignore` covers sensitive paths, asks how to handle `AGENTS.md` (private repo / gitignore / accept), and checks no secrets are staged before finishing
-- If the browser profile is deleted, all agent-desk data is lost
+- The repo is **private from minute zero**, template or clone + private push, never linked to upstream
+- **`.browser-profile/`**, browser sessions, gitignored
+- **`.env`**, validated credentials you share with the agent, gitignored, never printed
+- **`acp-connector.jsonc`**, bot tokens, gitignored
+- **No backend, no telemetry**, everything is local or static
 
 ## Requirements
 
-- **An agent that can run shell commands** — e.g. [Devin](https://devin.ai), [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai), Codex, Gemini CLI. This is the only hard requirement: the agent installs everything else.
-- Node.js 22+ and git — the agent checks (and installs them with your permission) during setup
-- Optional: Telegram or Discord account if you want chat control — the agent obtains the bot tokens itself during onboarding, you only log in
+- **An agent that can run shell commands and speaks ACP**, e.g. [Devin](https://devin.ai), [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai), Codex, Gemini CLI
+- Node.js 22+ and git, the agent checks (and installs with your permission) during setup
+- Optional: Telegram or Discord account if you want phone control
 
 ## Repo structure
 
 ```
 assistant/
-├── AGENTS.md                   # Agent identity + your profile section (tracked)
-├── SETUP.md                    # Agent-facing install instructions (paste its URL to your agent)
-├── acp-connector.jsonc         # Telegram/Discord bridge config (gitignored, optional)
-├── README.md                   # This file
-├── LICENSE                     # MIT
-├── package.json                # npm scripts: connect, daemon, update (+ docs tooling)
-├── .gitignore                  # Ignores .browser-profile/, acp-connector.jsonc, etc.
-├── agent-browser.json           # browser contract — per-repo daemon isolation (auto-created)
-│   └── cli.config.json         # browser channel, timeouts, ad/tracker blocking
-├── skills-lock.json            # Lock file for skill versions
-├── .agents/
-│   └── skills/
-│       ├── browser-automation/ # Browser control via agent-browser
-│       │   ├── SKILL.md
-│       │   ├── scripts/browser.js
-│       │   ├── references/     # golden-rules, api-capture, etc.
-│       │   └── sites/          # per-app guides (gmail, whatsapp, ...)
-│       ├── android-automation/ # Android control via adb
-│       ├── agent-desk/         # Dashboard API for tasks/events/sessions
-│       │   ├── SKILL.md
-│       │   └── references/
-│       ├── communication/      # Messaging as the user (style + pipeline)
-│       ├── setup/              # First-run onboarding (repo-local)
-│       └── <learned>/          # Skills the agent creates for repeatable routines
-└── .claude/                  # Compatibility symlinks → .agents/skills/
-                              # (only if your harness reads this dir)
+├── AGENTS.md               # Agent state + doctrine + memory (the heart)
+├── SETUP.md                # Agent-facing install instructions
+├── CAPABILITIES.md         # Optional on-demand capabilities
+├── package.json            # npm scripts: connect, daemon, update
+├── skills-lock.json        # Pinned upstream skills
+├── agent-browser.json      # Browser contract (auto-created)
+├── .env                    # Validated credentials (gitignored)
+├── .browser-profile/       # Browser sessions (gitignored)
+├── documents/              # Things the agent produces for you
+└── .agents/skills/         # ALL knowledge: pinned skills + learned skills
+                            # + activity skills, each self-contained
 ```
 
 ## License

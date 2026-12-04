@@ -11,13 +11,15 @@ domains:
 
 Automate LinkedIn using a mix of UI interactions and internal Voyager API endpoints.
 
+**Authorized use boundary:** use the user's own authenticated session only, for user-directed actions and explicit recipients/messages. No bulk messaging, unsolicited outreach, scraping for lead generation, or automation across accounts. Cookies and CSRF values stay inside the page context.
+
 ## Setup
 
 ```bash
 # Open LinkedIn (headed is the default; also used for login)
 node .agents/skills/browser-automation/scripts/browser.js open "https://www.linkedin.com" --headed
 
-# If login needed: user logs in manually. No save-state/load-state exists —
+# If login needed: user logs in manually. No save-state/load-state is needed —
 # the session persists automatically in .browser-profile/.
 
 # Next sessions: just open, cookies are already there
@@ -35,7 +37,7 @@ One HTTP call returns ALL conversations with thread IDs, participant names, unre
 node .agents/skills/browser-automation/scripts/browser.js goto "https://www.linkedin.com/messaging/"
 
 # Bulk inbox fetch — GET /voyager/api/voyagerMessagingGraphQL/graphql?queryId=messengerConversations.<ID>&variables=(mailboxUrn:urn:li:fsd_profile:<selfId>)
-# Headers: accept: application/vnd.linkedin.normalized+json+2.1, x-restli-protocol-version: 2.0.0, x-li-lang: en_US, csrf-token (JSESSIONID without quotes)
+# Headers: accept: application/vnd.linkedin.normalized+json+2.1, x-restli-protocol-version: 2.0.0, x-li-lang: en_US, csrf-token (computed in-page from JSESSIONID)
 # Returns: { data: { messengerConversationsBySyncToken: { '*elements': [URNs] } }, included: { Conversation, Participant, Message objects } }
 # Thread ID: extract from Conversation.backendUrn with regex /2-[A-Za-z0-9_-]+/
 # Participant names: resolve from MessagingParticipant objects in included map (match entityUrn to *conversationParticipants refs, read firstName.text + lastName.text)
@@ -185,6 +187,34 @@ Click `.msg-conversation-listitem` matching h3 text. CRITICAL: verify thread ID 
 
 The composer is `div[contenteditable]` (`div.msg-form__contenteditable`). LinkedIn uses ProseMirror/tiptap.
 
+**MANDATORY recipient verification (added 2026-12-01 after 3 wrong-recipient incidents):**
+Never send without proving the open thread belongs to the intended recipient. The conversation list auto-opens the most recent thread, and the compose box always accepts text regardless of which thread is active — typing into the wrong thread is silent until Send.
+
+Before typing AND again in the same eval as the Send click:
+```js
+// 1. Locate the compose box and walk up ancestors until the container
+//    that holds BOTH the recipient name and prior thread messages.
+// 2. Require: container.innerText includes recipient display name
+//    AND at least one known message snippet from that thread.
+// 3. If check fails → ABORT, do not type, do not click Send.
+```
+
+Thread identity sources (any one suffices, prefer the strongest):
+- Thread URL `location.pathname` contains the thread ID — compare against the ID from bulk inbox fetch
+- `.msg-entity-lockup__entity-title` / `.msg-thread__link-to-profile` first line = participant name
+- Ancestor container of `div.msg-form__contenteditable` contains participant name + prior messages
+
+**New conversation (no existing thread):** get the recipient's compose URL from their profile Message link — it contains `profileUrn` + `recipient=<fsd_profile_id>`. Navigate to it directly:
+```bash
+# On the profile page, find the <a> wrapping the "Message" span:
+#   a[href*="/messaging/compose/?profileUrn="] → href
+node .agents/skills/browser-automation/scripts/browser.js goto "<that href>"
+# The compose opens pre-addressed to that recipient. Verify the recipient
+# chip/name in the compose area matches before typing.
+```
+
+**Post-send verification (added 2026-12-01):** clicking Send can silently fail and leave the text as a draft. After clicking, verify the message appears as a SENT event (timestamp + sender name in `.msg-s-event-listitem`/`.msg-s-message-group`) AND the compose box is empty. If the text is still in the box or no sent event appears → click `button.msg-form__send-button` again and re-verify. A draft state shows "Attach an image for your draft conversation" in the UI.
+
 **Try first (semantic-first):** click the composer (snapshot ref or `find role textbox`), then `exec keyboard inserttext "<text>"` — `inserttext` inserts without key events and may satisfy rich editors. (unverified after agent-browser migration — validate on next use.)
 
 **Documented fallback (eval):** tiptap ignores `innerText`, `textContent`, `execCommand`, `fill`, and `keyboard type`. The proven way to trigger the framework's internal state and enable the Send button is to dispatch a `beforeinput` event with `inputType: 'insertFromPaste'` after setting `innerHTML`:
@@ -196,17 +226,22 @@ The composer is `div[contenteditable]` (`div.msg-form__contenteditable`). Linked
 #    el.dispatchEvent(new InputEvent('input', { bubbles:true, inputType:'insertFromPaste' }))
 #    ('' in paragraphs array = blank line)
 # 3. Wait for Send enabled: button[type=submit].msg-form__send-button not disabled
-# 4. Click Send (via eval): document.querySelector('button[type=submit].msg-form__send-button').click()
-# 5. Verify: document.body.innerText.includes('MESSAGE_SNIPPET')
+# 4. Click Send (via eval): document.querySelector('button.msg-form__send-button').click()
+# 5. Verify SENT (not draft): the snippet must appear inside a sent
+#    .msg-s-event-listitem/.msg-s-message-group with a timestamp, AND
+#    div.msg-form__contenteditable must be empty. body.innerText alone
+#    is NOT enough — draft text also lives in the DOM.
 ```
 
 **Bad patterns (tested 2026-08-10):**
 - `el.innerText = text` + `InputEvent('input')` → Send stays disabled
 - `el.textContent = text` + `InputEvent('input')` → Send stays disabled
-- `document.execCommand('insertText', false, text)` → Send stays disabled
+- `document.execCommand('insertText', false, text)` → Send stays disabled *(2026-12-01: WORKED on live threads — messages sent and verified. Keep as first try, fall back to beforeinput if Send stays disabled)*
 - `browser.js exec fill <ref> <text>` → Send stays disabled
 - `browser.js exec keyboard type <text>` (after click) → Send stays disabled
 - Solution: `el.innerHTML = '<p>...</p>'` + `InputEvent('beforeinput', {inputType: 'insertFromPaste'})` → Send enables
+
+**Send button selector:** click `button.msg-form__send-button` (class selector, not text match — "Send" text also matches "Open send options"). Verify post-send per the section above.
 
 ### Send with attachment (dash endpoint)
 
@@ -413,22 +448,16 @@ node .agents/skills/browser-automation/scripts/browser.js goto "https://www.link
 
 ## Voyager API reference
 
-All Voyager API calls from `eval` need these headers:
+All Voyager API calls must run inside the LinkedIn page context. Compute and consume the CSRF header inside the same `eval`; never print or save it. Required headers:
 
 ```
 accept: application/vnd.linkedin.normalized+json+2.1
 x-restli-protocol-version: 2.0.0
 x-li-lang: en_US
-csrf-token: <JSESSIONID cookie value, without quotes>
+csrf-token: <computed in-page from JSESSIONID>
 ```
 
-CSRF token extraction:
-```js
-var csrf = document.cookie.split('; ').find(function(c){return c.indexOf('JSESSIONID=')===0});
-csrf = csrf ? csrf.split('=')[1].replace(/"/g,'') : '';
-```
-
-See [voyager-api.md](voyager-api.md) for detailed endpoint documentation.
+Use the `voyagerFetch` helper pattern in [voyager-api.md](voyager-api.md). See that file for detailed endpoint documentation.
 
 ## Publishing posts
 
