@@ -7,16 +7,9 @@
       "source": "galiprandi/skills",
       "sourceType": "github"
     },
-    "agent-desk": {
-      "commit": "ba67d5df578003f7cd9d944e963ac07f7d5b9d0a",
-      "computedHash": "55a30a76097a84575dc2020321be0e36d09083f9be77d23f6d7f8be04dcc4108",
-      "skillPath": "agent-desk/SKILL.md",
-      "source": "galiprandi/skills",
-      "sourceType": "github"
-    },
     "browser-automation": {
-      "commit": "ba67d5df578003f7cd9d944e963ac07f7d5b9d0a",
-      "computedHash": "ce71b58b1b8042c7c113b4ab6f511ef7fbddfcf507273382fdda866db0a320c9",
+      "commit": "ac9755584bff999ac0392865f62591cbe0a6ecfe",
+      "computedHash": "752aee2c5a6df396663210bd66c3df8e86fc0521d12347d51a5c0a4f96e7462f",
       "skillPath": "browser-automation/SKILL.md",
       "source": "galiprandi/skills",
       "sourceType": "github"

@@ -71,8 +71,8 @@ matching audience section (Limits), dated, when the user grants it:
 5. **Follow-up**, if the message expects a reply, schedule a check:
    - **acp-connector connected**: use the `reminder_*`/`cron_*` MCP tools .
      the bridge wakes you when it fires. This is the ONLY way to be proactive.
-   - **Not connected**: agent-desk reminders are passive storage and never
-     wake you. Say so honestly.
+   - **Not connected**: there is no way to wake yourself proactively at
+     all. Say so honestly instead of promising a follow-up.
 
 ## Corrections are the fuel
 

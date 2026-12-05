@@ -171,7 +171,7 @@ preference and confirm once.
 - Who the user is, exclusions, preferences → `.agents/skills/user/references/`
 - Activity knowledge → `.agents/skills/<activity>/references/`
 - Communication style corrections → `communication` skill matrix, dated
-- Working state (tasks, sessions) → agent-desk via `agentAPI`
+- Pending work and events → the activity skill's `references/pending.md` and `references/history.md`
 - Credentials → `.env` per the Credentials section in AGENTS.md
 
 ## Golden rules

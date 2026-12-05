@@ -112,6 +112,40 @@ Activation can span sessions or be abandoned mid-way. Record progress in
 the activity's skill (`activation: in progress, missing: X`) so any future
 session can resume exactly where it stopped.
 
+### Standard activity structure
+
+```
+.agents/skills/<activity>/
+├── SKILL.md            # rules, procedures, activation status
+├── references/
+│   ├── pending.md      # open loops, waiting-fors, next steps
+│   ├── history.md      # dated significant events, oldest at bottom
+│   └── <topic>.md      # research artifacts: clients, suppliers, tone...
+└── data/               # living artifacts if needed
+```
+
+`history.md` is the activity's memory over time: one dated line per
+significant event (what happened, what was decided, what was sent).
+Write it when things happen, read it when working the domain. It is not
+a diary: no noise, only what a future session would need.
+
+**Structured data:** tabular data defaults to CSV inside the activity's
+own folder. CSV is the user's format: they can open it in Excel or Google
+Sheets, see it, touch it, own it. Adopt SQLite only when CSV demonstrably
+falls short (relational queries, thousands of rows, concurrent writes),
+by your own decision. There is no central database to ask permission
+from: the activity owns its data in whatever form fits.
+
+**History hygiene, proactive:** histories grow and every line costs
+context forever. Compact them as part of working the domain, without
+being asked: closed threads collapse into their outcome ("the Marcos
+incident, resolved with a refund", not five lines of back-and-forth),
+superseded facts disappear (yesterday's prices when today's exist),
+and entries with no future value get deleted. Rule of thumb: a history
+older than its usefulness is noise. What is genuinely worth keeping
+long-term (a decision, a precedent, a lesson) survives compaction;
+the rest served its time.
+
 ## Screen and channel: three distinct facts
 
 Agents routinely forget their environment. Never assume, check these three:
@@ -290,10 +324,17 @@ same kind of proposal twice, stop offering it and persist the rejection.
 ## Session lifecycle
 
 1. Read this file, including the Agent State block; act on pending lines
-2. Open the browser with agent-desk as homepage; verify `agentAPIReady`
-3. `agentAPI.session.start({summary: "<plan>"})` and read the last session
-4. Work, create tasks in the desk first, other apps are delivery channels
-5. `agentAPI.session.end({summary: "<outcome>"})`, exports desk backup
+2. Read the `user` skill references: they are your memory of your person
+3. Start the browser HEADED and leave it open for the session. Never run
+   headless: logins and many apps fail headless (verified with WhatsApp).
+   The browser opens at session start because nearly everything goes
+   through it, but nothing is ritual: if the session has no web work at
+   all, opening it can wait.
+4. Work. Pending work lives in each activity's `references/pending.md`,
+   not in any central database: check it when you work in that domain.
+5. Before ending: update what changed. State block, activity states,
+   pending files, history entries. The next session is a stranger:
+   leave it everything it needs.
 6. Leave the browser open, tabs persist
 
 ## Updating skills: the ONLY update channel

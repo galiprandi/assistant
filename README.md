@@ -37,7 +37,7 @@ Then you open the folder with your agent, and the assistant wakes up: it reads i
 - **Agent-agnostic**, works with any ACP-compatible agent; the repo is the identity, the agent is replaceable
 - **Telegram/Discord control (optional)**, chat from your phone, text or voice, via [acp-connector](https://github.com/galiprandi/acp-connector)
 - **Browser automation**, the agent operates a real Chromium browser (Gmail, WhatsApp, LinkedIn, and more)
-- **Task management**, built-in dashboard with tasks, events, sessions (agent-desk)
+- **Self-organizing memory**, everything the assistant learns lives in self-contained skills: activities, preferences, pending work, history
 - **Runs anywhere**, your own machine with a screen, or a remote container (Docker, Coolify): the agent detects its environment and adapts how it handles logins and confirmations
 - **Portable**, migrating is copying four things: `.agents/`, `.browser-profile/`, `AGENTS.md`, `.env`
 
