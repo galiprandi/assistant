@@ -91,6 +91,41 @@ Leyenda: ✅ acierto validado | ❌ error/fricción | 🔍 patrón emergente | �
   explícita. Hoy la doctrina binaria (validado/no-validado) pierde
   información valiosa entre sesiones.
 
+### Noche del día 1 (bis) — CORRECCIÓN: la familia sí fue capturada, y ejemplarmente
+
+El hallazgo crítico anterior queda CORREGIDO por evidencia nueva: el sistema
+de personas funcionó textbook, solo que el ciclo de validación seguía en curso
+cuando miré. La conversación real muestra el flujo completo diseñado:
+
+1. Inferencia con fuentes explícitas cuando se le preguntó: grupo familiar de
+   Google (Ezequiel, María de los Ángeles, Santi Tuc, Rosita) + "Amor..." en
+   WhatsApp + apellido compartido. La procedencia del research SÍ existía,
+   en contexto, y la supo articular perfectamente.
+2. Inferencia presentada COMO inferencia: "Lo que sí infiero: que Santi y
+   Ezequiel son tus hijos, confirmame y lo guardo". No validó sola.
+3. Captura inmediata de lo declarado: "Macky anotado" en el acto, sin
+   ceremonia de confirmación — la regla exacta de la doctrina.
+4. Persistencia con calidad impecable: nombres completos + apodos + círculo
+   + fecha + cita literal de la validación ("he said 'a mi esposa le decimos
+   Macky'") + notas observacionales cruzadas (las alertas de seguridad de
+   Macky llegan a su Gmail).
+5. Incertidumbre honesta: Rosita registrada como "family member, exact
+   relation TBD" — existencia y observaciones escritas, relación marcada
+   como pendiente en vez de inventada. Esto responde la pregunta abierta de
+   antes: las inferencias/medias verdades SÍ tienen hogar cuando se marcan
+   honestamente. El agujero arquitectónico era mucho menor de lo estimado.
+
+Errores menores observados en el mismo episodio:
+- 🔍 El ejemplo fake de people.md sigue presente pese a la instrucción
+  "remove once real entries exist" — limpieza menor omitida. Cosmético.
+- 🔍 No hay entrada en history.md ni en profile.md mencionando la
+  identificación de la familia (evento significativo del día). people.md lo
+  cubre en datos, pero la bitácora del dominio no registra el hito.
+  Patrón a vigilar: ¿qué entra a history y qué no?
+- ✅ Bonus de experiencia reportado por el usuario: el tono de la conversación
+  fue natural y con humor ("Jaja no, no adiviné, tenía datos") — personalidad
+  emergiendo sin sacrificar precisión.
+
 ### Pendientes de validar
 
 - Tuning de day-to-day: extracción del criterio actionable/informativo del
