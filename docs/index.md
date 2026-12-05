@@ -12,6 +12,19 @@ hero:
     - theme: alt
       text: Ver en GitHub
       link: https://github.com/galiprandi/assistant
+features:
+  - title: Recuerda a tu gente
+    details: "Gustavo es mi hermano" se dice una vez. Apodos, canales, tonos: queda para siempre.
+    icon: 💛
+  - title: Actúa, no solo responde
+    details: Lee y redacta mails, revisa tu WhatsApp, maneja tu calendario. Hace cosas, no solo las explica.
+    icon: ⚡
+  - title: Pregunta antes de lo importante
+    details: Investiga y prepara solo, pero enviar, borrar o comprar siempre pasa por vos.
+    icon: 🛡️
+  - title: Se adapta a tu vida
+    details: La pizzería, el trabajo, lo que surja. Las actividades se activan con una conversación y se acumulan.
+    icon: 🌱
 ---
 
 ## Un día con tu asistente

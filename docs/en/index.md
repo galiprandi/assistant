@@ -12,6 +12,19 @@ hero:
     - theme: alt
       text: View on GitHub
       link: https://github.com/galiprandi/assistant
+features:
+  - title: Remembers your people
+    details: '"Gustavo is my brother" is said once. Nicknames, channels, tones: it stays forever.'
+    icon: 💛
+  - title: Acts, not just answers
+    details: Reads and drafts email, checks your WhatsApp, manages your calendar. It does things instead of explaining them.
+    icon: ⚡
+  - title: Asks before what matters
+    details: It researches and prepares on its own, but sending, deleting or buying always goes through you.
+    icon: 🛡️
+  - title: Adapts to your life
+    details: The pizzeria, the job search, whatever comes up. Activities start with a conversation and accumulate.
+    icon: 🌱
 ---
 
 ## A day with your assistant

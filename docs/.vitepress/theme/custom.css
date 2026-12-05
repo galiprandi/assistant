@@ -1,0 +1,7 @@
+/* Let paste-ready instructions wrap instead of scrolling horizontally,
+   so non-technical users see the whole sentence they must copy. */
+.vp-doc div[class*='language-'] pre,
+.vp-doc div[class*='language-'] code {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
