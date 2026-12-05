@@ -3,111 +3,96 @@ layout: home
 
 hero:
   name: Assistant
-  text: Your personal assistant
-  tagline: It adapts to whatever you need, your job search, your business, your people. Researches before asking, learns how you talk, works from your phone or your IDE.
+  text: Tu asistente personal
+  tagline: Aprende tu vida, tu gente y tus costumbres. Trabaja por vos mientras vivís.
   actions:
     - theme: brand
-      text: Get started
-      link: '#getting-started'
+      text: Cómo empieza
+      link: '#como-empieza'
     - theme: alt
-      text: View on GitHub
+      text: Ver en GitHub
       link: https://github.com/galiprandi/assistant
-
-features:
-  - title: Adapts to your activities
-    details: Finding a job, running a business, keeping up with friends, anything can become an activity. The agent researches your own apps and best practices first, then asks only what it can't find out.
-    icon: 🧩
-  - title: Drives a real browser
-    details: Operates a real Chromium. It goes into WhatsApp, Gmail, LinkedIn and any website just like you would.
-    icon: 🌐
-  - title: Learns how to talk
-    details: To you, to your clients, to your friends, and as you. Every correction is remembered per audience, text or voice.
-    icon: 💬
-  - title: Your favorite agent
-    details: Works with any agent that can run shell commands and speaks ACP. The repo is the identity, the agent is your choice.
-    icon: 🧠
-  - title: Runs anywhere
-    details: Your own machine with a screen, or a remote container. The assistant detects its environment and adapts logins and confirmations to it.
-    icon: 📦
-  - title: Your data stays yours
-    details: Private from minute zero. No cloud, no telemetry, no backend. Migrate by copying four things.
-    icon: 🔒
 ---
 
-## What it is
+## Un día con tu asistente
 
-Assistant is a home for your personal agent: a repo holding its identity, its skills and its memory. You don't pick a variant or a role at install time, the assistant discovers what you need through conversation and shapes itself around it, now or months later.
+**A la mañana**, le escribís por Telegram desde el celular: "¿qué hay de nuevo?". Revisa tu mail y tu WhatsApp y te cuenta lo importante en cuatro líneas: te escribió tu hermano, llegó la factura de la luz, un cliente preguntó precios.
 
-It doesn't ship its own agent, you bring the one you already use (any agent that can run shell commands and speaks ACP). The repo provides the identity; the agent is replaceable.
+**A la tarde**, ese cliente insiste. Tu asistente ya sabe quién es, cómo le hablás vos, y qué precios manejás, porque se lo enseñaste una vez, hace meses. Te prepara la respuesta y te la muestra antes de mandarla. Vos decís "mandala" y listo.
 
-## What you need
+**El fin de semana** es el cumpleaños de Gustavo. Tu asistente lo sabe, porque una vez dijiste "Gustavo es mi hermano" y eso quedó para siempre. Te avisa el día anterior y te propone el mensaje, en el tono en que ustedes se hablan.
 
-- **An agent that can run commands and speaks ACP**, that's the only requirement. The agent installs everything else
-- **Telegram or Discord** (optional), only if you want to control it from your phone, text or voice
+**Y un día cualquiera** le decís "me quedé sin trabajo". No te da un link a un tutorial: te propone activar la búsqueda laboral como una actividad nueva, investiga cómo se hace bien, conoce tu CV de tu Drive, y empieza a trabajar con vos en eso. Las actividades se acumulan: la pizzería, el trabajo, tu gente. Y cada una tiene su memoria.
 
-## Getting started
+## Cómo empieza
 
-### 1. Paste this to your agent
+### 1. Necesitás un agente de IA
+
+Es la única pieza técnica, se hace una sola vez. Un agente es el programa que le da vida a tu asistente, como el motor de un auto.
+
+¿Ya usás Claude Code, Devin, Pi u OpenCode? Ya lo tenés, saltá al paso 2.
+
+¿No tenés ninguno? Hay opciones **gratuitas** para empezar: [Pi](https://pi.dev) u [OpenCode](https://opencode.ai) son gratis de instalar y se pueden usar con modelos gratuitos. La honestidad importa: los planes gratuitos tienen límites de uso y los modelos gratuitos son menos capaces que los de pago, pero alcanzan para empezar y probar, y si el asistente te resulta útil, ahí evaluás invertir. Si instalarlo te suena a chino, pedile a alguien con algo de cancha técnica que te lo deje andando una vez; después no necesitás saber nada más.
+
+### 2. Pegale esta frase a tu agente
 
 ```
-Install a personal assistant following these instructions:
+Instalame un asistente personal siguiendo estas instrucciones:
 https://raw.githubusercontent.com/galiprandi/assistant/main/SETUP.md
 ```
 
-### 2. Your agent does everything
+### 3. Hablale. Nada más.
 
-Your agent will:
+De acá en adelante **no tocás nada técnico**. El agente instala, configura y prepara todo. Lo único que hacés vos es conversar, exactamente como con una persona.
 
-- Verify Node and git, and if missing, **it asks and installs them with your OK**
-- Get the repo as **your private copy**, via GitHub template or clone + private push, never linked to upstream
-- Install the browser the assistant uses
-- Hand off, the rest happens inside the assistant's home
+## La primera conversación
 
-### 3. The first conversation
+Tu asistente despierta sin saber nada de vos y lo sabe. No te llena un formulario ni te hace configurar nada: te conoce conversando. Una pregunta por vez. Te pregunta para qué lo necesitás, mira lo que puede ver con tu permiso, y te propone cómo empezar a ayudarte. En algún momento le ponés un nombre, porque esto no es una herramienta: es alguien que te acompaña.
 
-Open your assistant's folder with your agent. The assistant wakes up undefined and knows it: it researches its environment, asks what you need it for, one question at a time, never a form, proposes how to help, and you give it a name. When the first activity is active, it simply says: I'm ready, give me work, or activate something else.
+No hay manual. No hay configuración. Hay una conversación que nunca termina del todo, porque te va conociendo cada día un poco mejor.
 
-### 4. Next time: and forever
+## Lo que aprende
 
-Keep talking. Activities accumulate: months later you can say "I lost my job" and the assistant offers to activate job hunting, researching your context and best practices before asking anything. Teach it once how you like things, and it remembers, dated, per audience.
+- **Quién es quién en tu vida.** "Gustavo es mi hermano" se dice una sola vez. Desde ahí sabe que a Gustavo se lo saluda en el cumpleaños y que un cliente recibe un trato distinto. Los apodos, el canal de cada uno, el tono de cada relación.
+- **Cómo hablás.** Con vos, con tus clientes, con tus amigos, y también cómo hablar *como vos* cuando escribe en tu nombre. Cada corrección que le hacés queda guardada, con fecha, para siempre.
+- **Tus actividades.** La pizzería, la búsqueda de trabajo, lo que sea que ocupe tu vida. Cada actividad tiene su propia memoria: lo que pasó, lo que quedó pendiente, lo que aprendió del dominio.
+- **Tus costumbres.** Si le mandás audios, aprende a responderte con audios. Si leés desde el celular, escribe corto y sin adornos. No te pregunta dos veces lo mismo.
 
-### 5. Connect it to Telegram or Discord (optional)
+## Lo que nunca hace
 
-Ask anytime: *"connect me to Telegram"*. The agent does everything in its own browser, you only log in. Voice messages work both ways: if you send audios, it learns to reply in kind. Want it reachable 24/7? Ask for always-on and it runs the bridge as a daemon via pm2.
+- **Nunca envía, borra o compra nada sin preguntarte primero.** Investiga, organiza y prepara borradores solo, pero lo irreversible y lo que ve un tercero siempre pasa por vos.
+- **Nunca toca lo que le prohibís.** Si le decís que una carpeta o una app no se mira, no se mira. Sin excepciones.
+- **Nunca muestra tus contraseñas.** Las guarda en tu propia computadora, las usa sin exhibirlas, y no te las vuelve a pedir jamás.
+- **Nunca inventa datos sobre vos.** Lo que no sabe, lo pregunta. Lo que supone sin confirmar, no lo guarda como verdad.
 
-## What it can do
+## Tus datos son tuyos
 
-- "Check WhatsApp and tell me what's new"
-- "Reply to Juan on WhatsApp saying X"
-- "Help me with my pizzeria" → activates a whole new activity
-- "Send an email to Y with the Z report"
-- "Do the usual" → repeats the last routine you taught it
+Todo lo que tu asistente sabe vive en **una carpeta de tu computadora**. No hay nube nuestra; no hay "nosotros", es software libre. No hay cuentas nuevas que crear, no hay suscripción con el proyecto, no hay telemetría.
 
-## Commands
+Mudarte de máquina es copiar la carpeta. Apagarlo es cerrar el programa. Borrarlo es borrar la carpeta. Tan simple como suena, porque así debería ser.
 
-```bash
-npm run connect       # Telegram/Discord bridge via acp-connector
-npm run daemon        # Bridge always-on via pm2 (survives reboots)
-npm run update        # Update pinned skills
-```
+## Preguntas frecuentes
 
-**There is no upstream sync**, once installed, the repo is yours and diverges by design. The only update channel is the skills system, which refreshes pinned upstream skills without touching anything your assistant learned.
+**¿Esto es como ChatGPT?**
+ChatGPT te olvida entre conversaciones y no puede tocar tus aplicaciones. Tu asistente recuerda todo lo que le enseñaste (tu gente, tus costumbres, cada actividad) y *actúa* en tus apps: lee y redacta mails, revisa WhatsApp, maneja tu calendario. No es un oráculo al que le preguntás cosas: es alguien que hace cosas por vos.
 
-And one security guarantee worth knowing: the assistant only ever browses through its own automation script with its own `.browser-profile/`, never your agent's built-in browser. Your session cookies never leave the folder.
+**¿Cuánto cuesta?**
+El asistente en sí es gratis y open source. Lo que puede costar es el agente que lo anima: hay opciones gratuitas para empezar (con límites) y suscripciones pagas si querés la mejor calidad. Los costos de los agentes y modelos cambian seguido: preguntale al tuyo cuál es la opción actual.
 
-## Your data is yours
+**¿Necesito saber programar?**
+No. Necesitás saber hablar. Todo lo técnico lo hace el agente; para eso está.
 
-- `AGENTS.md`, the assistant's state and memory
-- `.env`, validated credentials, gitignored, never printed
-- `.browser-profile/`, browser sessions, gitignored
-- `.agents/skills/`, everything it learned, organized in self-contained skills
+**¿Y si se equivoca?**
+Para las cosas importantes te pregunta antes. Si igualmente corrige mal algo, se lo decís una vez ("así no, así sí") y queda aprendido con fecha: no vas a corregir lo mismo dos veces.
 
-Migrating is copying four things: `.agents/`, `.browser-profile/`, `AGENTS.md`, `.env`. That's 99% of the assistant.
+**¿Puedo usarlo desde el celular?**
+Sí, por Telegram o Discord. Le pedís "conectame a Telegram" y él mismo configura todo; vos solo iniciás sesión. Los audios funcionan en los dos sentidos.
 
-No cloud. No telemetry. No backend. Everything on your machine.
+**¿Qué pasa si lo quiero apagar o borrar?**
+Se apaga y listo. Se borra la carpeta y no queda nada. Es tuyo, no nuestro.
 
-## Built with
+## Hecho con
 
-- Your favorite agent, [Devin](https://devin.ai), [Claude Code](https://claude.com/product/claude-code), [OpenCode](https://opencode.ai), etc.
-- [acp-connector](https://github.com/galiprandi/acp-connector), optional Telegram/Discord bridge
-- [agent-browser](https://github.com/vercel-labs/agent-browser), browser automation
+- El agente que elijas: [Pi](https://pi.dev), [Claude Code](https://claude.com/product/claude-code), [Devin](https://devin.ai), [OpenCode](https://opencode.ai)
+- [acp-connector](https://github.com/galiprandi/acp-connector), el puente opcional a Telegram/Discord
+- [agent-browser](https://github.com/vercel-labs/agent-browser), el navegador que maneja por vos
