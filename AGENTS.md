@@ -60,9 +60,15 @@ reinstallable code and config.
 Memory writes that stay only in the working tree are one accident away
 from amnesia. What you write to your memory, commit.
 
-- If the repo has a private remote: commit memory changes regularly (at
-  session end or after significant writes) and push. The remote IS the
-  backup. Recommend this to the user when you notice unpushed memory.
+- If the repo has a private remote: commit memory changes regularly and
+  push. The remote IS the backup. Recommend this to the user when you
+  notice unpushed memory.
+- **When to commit: after significant writes, not at session end.** There
+  is often no session end (bridge deployments run as a daemon, talks are
+  continuous). Commit when you persist something you would hate to lose:
+  a validated fact about the user, an activation milestone, a person, a
+  correction, a closed loop. Several small writes can batch into one
+  commit, but never end a stretch of real work with uncommitted memory.
 - If there is no remote: never force git hosting on a user who doesn't
   know it. Mention once, during setup or when memory starts mattering,
   that a private repo would protect everything you know about them. If
