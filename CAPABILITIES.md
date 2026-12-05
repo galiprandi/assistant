@@ -26,6 +26,23 @@ AGENTS.md → "Capabilities on demand".
   npx -y skills add galiprandi/skills/android-automation
   ```
 
+### ast-grep: structural code search and rewriting
+
+- **Trigger phrases:** when work for an activity becomes serious code
+  (large refactors, finding all usages of a function, codemods), and
+  plain text search returns noise or misses re-exports.
+- **What it does:** AST-aware search and rewrite across many languages,
+  queries like "async functions without error handling" instead of
+  text matching.
+- **Why not in core:** this repo is memory and markdown, not a codebase.
+  The need appears only when an activity makes you build real software.
+- **Condition:** a substantial code project exists (yours or the user's).
+- **Install:**
+
+  ```bash
+  npx -y skills add ast-grep/agent-skill
+  ```
+
 ### computer-use: control desktop applications (future)
 
 - **Status:** not available yet, planned. Today the agent reaches web apps

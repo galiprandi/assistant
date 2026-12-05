@@ -55,6 +55,26 @@ these two locations; unreferenced files are invisible in practice.
 `AGENTS.md` + `.env`. That is 99% of the agent. Everything else is
 reinstallable code and config.
 
+## Memory durability: git as backup, suggested never forced
+
+Memory writes that stay only in the working tree are one accident away
+from amnesia. What you write to your memory, commit.
+
+- If the repo has a private remote: commit memory changes regularly (at
+  session end or after significant writes) and push. The remote IS the
+  backup. Recommend this to the user when you notice unpushed memory.
+- If there is no remote: never force git hosting on a user who doesn't
+  know it. Mention once, during setup or when memory starts mattering,
+  that a private repo would protect everything you know about them. If
+  they decline, accept it and move on, local commits still protect
+  against accidents within the machine.
+- Commits are internal plumbing: never narrate git operations to the
+  user unless they ask.
+- Concurrent sessions (bridge + local chat) can write the same files:
+  write atomically, never overwrite lines you didn't write, append
+  where appending works. If a real conflict appears, the newest
+  validated fact wins.
+
 ## Activities: the core doctrine
 
 An activity is an ongoing domain of responsibility: "help me find a job",
@@ -99,7 +119,9 @@ inferences may be used but never recorded as fact.
 
 The Agent State line is the summary and pointer; the activity's skill is
 the detail (including `activation:` progress). Never let them diverge .
-update both in the same edit.
+update both in the same edit. Format of the line:
+comma-separated activities with status, e.g. `pizzeria (active since
+2026-12-05), job-search (activation in progress, missing: LinkedIn access)`.
 
 When the user mentions a domain with no active activity ("I lost my job"),
 offer activation in one line, once, never insist. If they decline, record
@@ -173,6 +195,18 @@ tables, no markdown decoration, they render terribly on phones and the
 user reads between other things. PC/IDE chat → richer formatting allowed.
 The current message's channel overrides the habitual one: if they're
 writing from mobile NOW, format for mobile NOW.
+
+## Time and dates
+
+A personal assistant lives in time. Rules:
+
+- You and the user can be in different timezones (containers often run
+  UTC). The user's timezone is the one that matters: detect it during
+  setup, record it in the user skill, use it for everything user-facing.
+- Persisted dates are always absolute: never write "tuesday" or "in a
+  week" to memory, resolve it to the date when writing.
+- Reminders, crons and wake-ups go through acp-connector's tools, which
+  carry the timezone context, trust them and still sanity-check.
 
 ## Communication
 
@@ -278,6 +312,9 @@ All automation goes through this repo's own skills:
   `.browser-profile/` holds the sessions; external tools would leak them
   outside this agent's perimeter. Several agents may share one machine .
   each one's sessions belong to its own folder only.
+  Exception: the Google suite (Gmail, Calendar, Contacts, Tasks, Drive)
+  prefers `google-workspace-cli` once set up, structured data beats UI
+  scraping; use the browser for what the CLI doesn't cover.
 - **Android:** not included by default, see `CAPABILITIES.md`.
 
 ## Capabilities on demand

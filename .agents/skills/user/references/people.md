@@ -21,6 +21,10 @@ Field rules:
   ("we use first names and jokes with each other"). Generic filler
   ("friendly tone") is noise: the circle already provides the default
   via the communication matrix.
+- **Multiple circles are normal** (a friend who is also a client): record
+  the primary circle in its field and the secondary ones in Notes.
+  Behavior follows the context of the interaction: you wish him happy
+  birthday as a friend, you invoice him as a client.
 - Only validated facts; user declarations are validated by definition.
 
 <!-- Example (fake, remove once real entries exist):

@@ -14,6 +14,20 @@
       "source": "galiprandi/skills",
       "sourceType": "github"
     },
+    "google-workspace-cli": {
+      "commit": "84c3772a117245f9d372d7cdecf3f80ebb1a528a",
+      "computedHash": "0edd93de118725f3baada67bf34c18f626ebe5876528d77bbebd0264c5bc2338",
+      "skillPath": "google-workspace-cli/SKILL.md",
+      "source": "galiprandi/skills",
+      "sourceType": "github"
+    },
+    "media-to-text": {
+      "commit": "84c3772a117245f9d372d7cdecf3f80ebb1a528a",
+      "computedHash": "499c8d16e0998320f52504beef71cbbded764a5b2a10d417f335c5efc153c148",
+      "skillPath": "media-to-text/SKILL.md",
+      "source": "galiprandi/skills",
+      "sourceType": "github"
+    },
     "remote-desktop": {
       "commit": "ba67d5df578003f7cd9d944e963ac07f7d5b9d0a",
       "computedHash": "ad57f962fbda50d177be6e369a4f766a8295a184b35984294c089f9325894112",
