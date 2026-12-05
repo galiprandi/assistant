@@ -68,6 +68,29 @@ Leyenda: ✅ acierto validado | ❌ error/fricción | 🔍 patrón emergente | �
 - 🔍 people.md virgen — el sistema de personas no se ejercitó todavía.
   Esperando primera declaración espontánea para validar el gatillo de captura.
 
+### Noche del día 1 — el caso de la familia inferida
+
+- ✅ WhatsApp Web linkeado por phone-number code flow (sin QR, remoto) —
+  la doctrina de auth methods aplicada perfecta: canal bridge = flujos
+  remotos primero. Teams work conectado reusando la sesión NTT sin MFA extra.
+- ❌🔍 HALLAZGO CRÍTICO: Donna infirió la familia del usuario "perfecto"
+  (reporte del usuario, asombrado) pero NO HAY NADA PERSISTIDO: people.md
+  virgen, profile.md sin familia, history.md sin mención. La inferencia se
+  usó en el momento (permitido) pero el gatillo de captura no disparó.
+  Además la fuente de la inferencia (¿WhatsApp? ¿Google Contacts? ¿mails?)
+  no está documentada en ninguna parte: la procedencia del research se perdió.
+  Es EXACTAMENTE el modo de falla contra el que se diseñó el sistema —
+  primera vez que se ejercita en la vida real y falló. ATENCIÓN: si el
+  usuario validó la inferencia en conversación, la escritura era obligatoria
+  en ese mismo momento. Posible matiz: si todavía no hubo validación
+  explícita, la no-escritura es correcta por doctrina pero la falta de
+  registro de la inferencia pendiente sigue siendo un agujero — ¿dónde viven
+  las inferencias no validadas? Hoy: en ningún lado. Se pierden con la sesión.
+- 🏛 Candidato arquitectónico: las inferencias fuertes no validadas deberían
+  registrarse COMO INFERENCIAS (nunca como hechos) — una sección o marca
+  explícita. Hoy la doctrina binaria (validado/no-validado) pierde
+  información valiosa entre sesiones.
+
 ### Pendientes de validar
 
 - Tuning de day-to-day: extracción del criterio actionable/informativo del
