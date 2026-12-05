@@ -15,8 +15,8 @@
       "sourceType": "github"
     },
     "google-workspace-cli": {
-      "commit": "5b0918c7e6290724a664aa5509b41210e09aaa54",
-      "computedHash": "0b04323836d8f808d29ac3c0bedf6922d3a37e881ede8132ee6ed93fa97b8dca",
+      "commit": "9dbe15587d27d4aec65c753ec9ab34cd098785c3",
+      "computedHash": "ee3cdc009bcba5aea1d38ef72b9b5f3af14ce335e34c7e60cff2967c56d23580",
       "skillPath": "google-workspace-cli/SKILL.md",
       "source": "galiprandi/skills",
       "sourceType": "github"
