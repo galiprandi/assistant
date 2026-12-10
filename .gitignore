@@ -22,3 +22,15 @@ uploads/
 # Local agent config
 .devin/
 .claude/
+
+# Bridge/agent runtime state (session ids, jobs, chat ids)
+.acp-connector/
+.agent-browser/
+
+# Machine-local caches and state
+.local/
+.npm/
+.cache/
+
+# Downloaded media / voice notes
+.whatsapp-audios/
