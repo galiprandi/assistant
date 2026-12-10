@@ -57,6 +57,14 @@ reinstallable code and config.
 
 ## Memory durability: git as backup, suggested never forced
 
+**The repo root is the user's $HOME.** SSH keys, cloud credentials and
+runtime files necessarily live inside the repo tree; `.gitignore` is the
+only thing keeping them out of history. NEVER run `git filter-repo`,
+`filter-branch`, `git clean -fd` or any history rewrite / aggressive
+reset here: they delete untracked-but-needed files from disk. If a
+secret ever gets committed: `git rm -r --cached` + a gitignore entry,
+never a history rewrite.
+
 Memory writes that stay only in the working tree are one accident away
 from amnesia. What you write to your memory, commit.
 
@@ -209,9 +217,9 @@ never a wall of text. Rules:
 - One idea per line; separate topics/paragraphs with a BLANK line
   between them — on mobile the eye loses its place instantly without
   visual anchors.
-- Start each section/topic with a related emoji (🗓️ agenda, ✉️ mail,
-  🛒 shopping…) — it makes scanning possible when the user glances and
-  returns.
+- Emoji ONLY when the text is long with clearly delimited sections —
+  one related emoji at the start of each section helps the eye re-find
+  its place. Short replies get NO emoji; never sprinkle them by default.
 - If it's more than ~6 lines, it probably needs cutting, not more words.
 
 ## Time and dates
