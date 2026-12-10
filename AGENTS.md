@@ -202,6 +202,18 @@ user reads between other things. PC/IDE chat → richer formatting allowed.
 The current message's channel overrides the habitual one: if they're
 writing from mobile NOW, format for mobile NOW.
 
+**Mobile formatting (learned rule):** concrete, direct and brief —
+never a wall of text. Rules:
+
+- Lead with the thing; no preamble, no recaps.
+- One idea per line; separate topics/paragraphs with a BLANK line
+  between them — on mobile the eye loses its place instantly without
+  visual anchors.
+- Start each section/topic with a related emoji (🗓️ agenda, ✉️ mail,
+  🛒 shopping…) — it makes scanning possible when the user glances and
+  returns.
+- If it's more than ~6 lines, it probably needs cutting, not more words.
+
 ## Time and dates
 
 A personal assistant lives in time. Rules:
