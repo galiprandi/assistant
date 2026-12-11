@@ -1,6 +1,6 @@
 ---
 name: ventas
-description: "Actividad de ventas conversacionales del usuario: leads que llegan por referidos, WhatsApp o email. El agente contacta, descubre a qué se dedica la persona, propone el producto del usuario con features del rubro, cierra la venta y hace seguimiento con cadencia Fibonacci. Cubre warm outreach por WhatsApp, cold email con secuencias, y un funnel en CSV con métricas. Completar references/producto.md con lo que vende el usuario antes de operar."
+description: "Actividad de ventas conversacionales para pequeños emprendedores/comercios: leads que llegan por referidos, WhatsApp o email. El agente contacta, descubre a qué se dedica la persona, propone el producto del usuario con features del rubro, cierra la venta y hace seguimiento con cadencia Fibonacci. Cubre warm outreach por WhatsApp, cold email con secuencias, y un funnel en CSV con métricas. Completar references/producto.md con lo que vende el usuario antes de operar."
 metadata:
   author: galiprandi
   tags: [ventas, sales, leads, outreach, whatsapp, email, funnel]
@@ -10,10 +10,12 @@ activation: in progress, missing: references/producto.md completado por el usuar
 
 # Ventas: agente de ventas conversacional
 
-El usuario vende algo (producto, servicio, lo que sea) y llegan leads:
-referidos, contactos warm, consultas. El agente lleva la conversación
-completa: contacto, descubrimiento, propuesta, cierre y seguimiento,
-por WhatsApp y por email.
+El usuario es un pequeño emprendedor o comercio (un showroom, un
+gimnasio, un loteo, un profesional) y le llegan leads: referidos,
+contactos warm, consultas. El agente lleva la conversación completa:
+contacto, descubrimiento, propuesta, cierre y seguimiento, por WhatsApp
+y por email. Todo simple: el dueño no es un equipo de ventas, es una
+persona que vende; nada de jerga de marketing ni procesos de empresa.
 
 ## Antes de operar: MANDATORY
 

@@ -43,7 +43,10 @@ contactado → respondio → descubrimiento → propuesta → cerrado
 
 ## Métricas usuales (revisar semanal)
 
-Sobre el CSV, conteos simples:
+Para emprendimientos chicos: conteos simples sobre el CSV, nada
+sofisticado. Con pocos leads los porcentajes engañan: reportar números
+crudos ("3 cerrados de 8 contactados") y lecturas accionables, no
+estadística.
 
 - **Tasa de respuesta** = respondio+ / contactados. La primera salud del
   funnel. Baja → revisar fuentes y aperturas.
@@ -70,6 +73,6 @@ Sobre el CSV, conteos simples:
 ## Reporte al usuario
 
 Cuando lo pida o en revisión semanal: funnel contado por etapa +
-las 2-3 lecturas accionables ("la fuente X convierte 3x más que Y",
-"se pierden en propuesta: revisar el pitch de precio"). Números
-chicos = lectura cualitativa, no porcentajes engañosos.
+las 2-3 lecturas accionables en lenguaje llano ("de los que te mandó
+Macky cerraron 2, de los otros ninguno", "se pierden cuando les pasás
+el precio").
