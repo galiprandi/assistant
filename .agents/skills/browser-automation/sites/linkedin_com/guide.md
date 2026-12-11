@@ -11,6 +11,8 @@ domains:
 
 Automate LinkedIn using a mix of UI interactions and internal Voyager API endpoints.
 
+**Helper scripts:** `scripts/` in this directory ships portable CLIs and eval snippets (inbox, send, invite, search, warm-sourcing, easy-apply, upload). See `scripts/AGENTS.md` for the contract (`--profile`, `--session`, run-from-consumer-repo).
+
 **Authorized use boundary:** use the user's own authenticated session only, for user-directed actions and explicit recipients/messages. No bulk messaging, unsolicited outreach, scraping for lead generation, or automation across accounts. Cookies and CSRF values stay inside the page context.
 
 ## Setup
@@ -181,7 +183,7 @@ node .agents/skills/browser-automation/scripts/browser.js goto "https://www.link
 
 ### Open by name (FALLBACK — unreliable)
 
-Click `.msg-conversation-listitem` matching h3 text. CRITICAL: verify thread ID in URL after click — sidebar clicks often fail to navigate. Prefer thread ID method above. If threadId doesn't match expected, STOP — retry with eval `.click()` on the `<h3>` directly, or use the bulk inbox fetch to get the thread ID and navigate by URL.
+Click `.msg-conversation-listitem` matching h3 text. CRITICAL: verify thread identity before typing (recipient name + known message snippet in the thread container, or thread ID in URL). Sidebar clicks often fail to navigate or silently keep the previous thread. Verified 2026-12-07: an eval `.click()` on the conversation `<li>` inside the messaging panel switched the active thread and attached the composer to it — but this is not guaranteed, so always run the identity check and fall back to thread-URL navigation when it fails.
 
 ### Send via UI — tiptap fix (validated 2026-08-10)
 
@@ -215,7 +217,7 @@ node .agents/skills/browser-automation/scripts/browser.js goto "<that href>"
 
 **Post-send verification (added 2026-12-01):** clicking Send can silently fail and leave the text as a draft. After clicking, verify the message appears as a SENT event (timestamp + sender name in `.msg-s-event-listitem`/`.msg-s-message-group`) AND the compose box is empty. If the text is still in the box or no sent event appears → click `button.msg-form__send-button` again and re-verify. A draft state shows "Attach an image for your draft conversation" in the UI.
 
-**Try first (semantic-first):** click the composer (snapshot ref or `find role textbox`), then `exec keyboard inserttext "<text>"` — `inserttext` inserts without key events and may satisfy rich editors. (unverified after agent-browser migration — validate on next use.)
+**Try first (semantic-first):** click the composer (snapshot ref or `find role textbox`), then `exec keyboard inserttext "<text>"` — `inserttext` inserts without key events and may satisfy rich editors. (verified 2026-12-07 on the messaging composer: single-line text lands in the draft, Send enables, message delivers — still run the mandatory recipient check and post-send verification below)
 
 **Documented fallback (eval):** tiptap ignores `innerText`, `textContent`, `execCommand`, `fill`, and `keyboard type`. The proven way to trigger the framework's internal state and enable the Send button is to dispatch a `beforeinput` event with `inputType: 'insertFromPaste'` after setting `innerHTML`:
 
@@ -351,26 +353,38 @@ node .agents/skills/browser-automation/scripts/browser.js goto "https://www.link
 ### Search jobs with Easy Apply
 
 ```
-URL: https://www.linkedin.com/jobs/search/?keywords=<kw>&location=<loc>&f_AL=true&f_WT=2&sortBy=DD
+URL: https://www.linkedin.com/jobs/search-results/?keywords=<kw>&f_AL=true&sortBy=DD
 Easy Apply badge: generic "Easy Apply" in job list cards (not just detail panel)
 ```
 
 URL parameters:
 - `f_AL=true` = Easy Apply only
-- `f_WT=2` = Remote only
 - `sortBy=DD` = sorted by date (most recent first)
 - Keywords with OR (URL encoded): `%22<Role1>%22%20OR%20%22<Role2>%22`
-- `location=Worldwide` = override the user's profile location filter (critical for remote jobs)
 
-**Location filter gotcha:** LinkedIn persists the user's profile location (e.g: "United Arab Emirates") as the default search location. Even with `f_WT=2` (remote), results are scoped to that location's job market, severely limiting results. Always include `&location=Worldwide` in search URLs to get global remote jobs. Without it, searches may return 0-7 results instead of 20+.
+**New jobs UI (validated 2026-12-08):**
 
-**Pagination:** ~25 results per page. Either scroll (`window.scrollBy(0, 5000)` + wait + extract) or use `&start=25` for page 2, `&start=50` for page 3.
+- `/jobs/search/` now **redirects to `/jobs/search-results/` and drops filter params**. Build the `search-results` URL directly.
+- `location=`, `geoId=`, `f_WT=2` (remote) are **ignored** in the new UI — results stay scoped to the profile's location market. Filter location client-side per card instead.
+- `f_AL=true` and `sortBy=DD` still work.
+- **No stable selectors:** cards have no `.job-card-container`, `data-job-id`, or `/jobs/view/` anchors — classes are obfuscated and rotate. Do not rely on class names.
+- **Card structure:** the results list is a container whose children alternate card `DIV`s and `HR` separators. Find it as the `div` with the most card-like `DIV` children (innerText 40-1200 chars) among elements containing ≥4 badge texts (`Posted`, `early applicant`, `Easy Apply`, `Actively reviewing`, `Viewed`). Tag cards with a `data-*` attribute for later clicking.
+- **Card text parse:** `innerText` lines = title (duplicated), company, location, then badges/date. First unique line is the title; next non-badge line is company; next is location.
+- **Job URL:** cards expose no link. Click the card → SPA sets `?currentJobId=<id>` → canonical page is `/jobs/view/<id>/`.
+- **Apply button:** detail pane has `main button` with text `Easy Apply` / `Solicitud sencilla` — match by text, not class.
+- **Safety:** always verify the detail-pane title matches the intended job before applying (stale card clicks silently retarget the pane).
 
-```bash
-node .agents/skills/browser-automation/scripts/browser.js goto "https://www.linkedin.com/jobs/search/?keywords=<keywords>&location=<loc>&f_AL=true&f_WT=2&sortBy=DD"
-# Poll for main (up to 10s), then extract:
-# querySelectorAll('main .job-card-container, [data-job-id]') → map { title: h3/.job-title, company: h4/.company-name, easyApply: textContent.includes('Easy Apply'), url: a[href] }
+**Legacy UI (pre-2025, keep as fallback):**
+
 ```
+URL: https://www.linkedin.com/jobs/search/?keywords=<kw>&location=<loc>&f_AL=true&f_WT=2&sortBy=DD
+Cards: main .job-card-container, [data-job-id], .jobs-search-results__list-item, li[data-occludable-job-id]
+Extract: h3/.job-title, h4/.company-name, a[href*="/jobs/view/"]
+```
+
+**Location filter gotcha (legacy UI):** LinkedIn persists the user's profile location as the default search location. Even with `f_WT=2` (remote), results are scoped to that location's job market. Always include `&location=Worldwide` — without it, searches may return 0-7 results instead of 20+.
+
+**Pagination:** ~25 results per page. Either scroll or paginate; the new UI virtualizes the list, so scroll to load more cards before extracting.
 
 ### Post search for job openings (content search)
 
@@ -428,6 +442,13 @@ node .agents/skills/browser-automation/scripts/browser.js goto "https://www.link
 - **Multi-page forms with required questions**: Many Easy Apply jobs have 3-5 page forms with required text inputs, radio groups, and comboboxes on page 3+ ("Preguntas adicionales"). The automated script (`linkedin-easy-apply.js`) may skip these because it can't answer job-specific questions. For batch applications, jobs without additional questions (1-2 page forms) succeed; jobs with custom questions require manual intervention.
 - **Easy Apply button click reliability**: `dispatchEvent` with mouse events may not open the compose dialog. Use direct `click` via ref from snapshot (`node .agents/skills/browser-automation/scripts/browser.js exec click <ref>`) for reliable results. The button ref can be found by grepping the snapshot for `Easy Apply to`.
 - **Form dialog detection**: The Easy Apply form dialog may not match `[role=dialog]` in some LinkedIn versions. Check for the heading "Apply to <Company>" or the text "X/Y pages" to confirm the form is open.
+- **External ATS mislabels**: `f_AL=true` results can still include jobs that hand off to an external ATS (Lever, Greenhouse) via a "Review job post" interstitial. Detect by the apply dialog never opening within ~8s of clicking Easy Apply; bail early instead of looping the step budget. If `location.href` leaves `linkedin.com`, the flow is external — skip.
+- **Dialog-scoped action clicks**: page-level buttons (carousels, messaging widgets) share labels like "Next"/"Review" with the modal. Scope action-button clicks to `[role="dialog"]` / `[class*="artdeco-modal"]` first, fall back to `document` only when the scoped button is absent — but NOT when it is disabled (a disabled dialog button means validation is blocking; clicking a page-level lookalike does nothing).
+- **Hidden radio inputs**: LinkedIn renders native `input[type=radio]` visually hidden; `input.click()` alone may not toggle the UI state. Click `input.closest('label')` (or the input itself as fallback) and dispatch `change`+`input`. Group containers include `fieldset`, `[role="radiogroup"]`, `[data-test-form-builder-radio-button-form-component]`, and `.fb-form-element`; dedupe radios across nested groups.
+- **Arg splitting**: when shelling out to the CLI (`fill "value with spaces"`), a naive `args.split(' ')` corrupts every multi-word value. Use a quote-aware tokenizer that treats `"..."` as one arg and unescapes `\"`.
+- **evalJSON double-parse**: helpers that `JSON.parse` an already-parsed eval result throw `Unexpected end of JSON input` and silently drop the payload. Guard with `Array.isArray(result) ? result : JSON.parse(result || '[]')`.
+- **Autocompletes (location/city/school)**: `fill()` does not trigger LinkedIn's typeahead. Focus the real input, clear it, `type` keystrokes, wait ~2.5s for `[role="option"]`/`[class*="typeahead"] li`, then click the first suggestion via mousedown+mouseup+click; ArrowDown+Enter is the fallback. If `opts:0` after typing, the value may have been corrupted upstream (see arg splitting) — retype before concluding the field is broken.
+- **Spurious blocker diagnostics**: a `fieldset`/`[role="radiogroup"]` with custom (non-`input[type=radio]`) controls shows as "unanswered radio" even when nothing is required. Only flag groups that actually contain `input[type="radio"]`.
 
 **Captcha:** if a captcha appears, stop and ask the user. Never attempt to solve programmatically.
 
@@ -503,7 +524,7 @@ See [posting.md](posting.md) for the full posting workflow (composer variants, t
 ## Multiline messages (verified 2026-10-24)
 - `exec keyboard type` does NOT interpret `\n` — they stay as literal characters in the sent text.
 - For multiline: `keyboard type` per chunk + `press Shift+Enter` between paragraphs (plain Enter SENDS the message in LinkedIn's composer).
-- Alternative: `exec keyboard inserttext` with the full text (unverified after agent-browser migration), or paste via eval with innerHTML and `<br>`/`data-start` for many paragraphs.
+- Alternative: `exec keyboard inserttext` with the full text (verified 2026-12-07 for single-line text on the messaging composer; multiline `\n` handling unverified), or paste via eval with innerHTML and `<br>`/`data-start` for many paragraphs.
 
 ## Profile editing — summary, experience, languages (validated 2026-11-14)
 

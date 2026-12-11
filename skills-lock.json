@@ -8,15 +8,15 @@
       "sourceType": "github"
     },
     "browser-automation": {
-      "commit": "ac9755584bff999ac0392865f62591cbe0a6ecfe",
-      "computedHash": "752aee2c5a6df396663210bd66c3df8e86fc0521d12347d51a5c0a4f96e7462f",
+      "commit": "b5a3e2e209f3add774278d3ec8d80009a025a353",
+      "computedHash": "089a43fe33dd68aa3dbf565d8682297ef9e333c2d097da63839dc7e75527fe20",
       "skillPath": "browser-automation/SKILL.md",
       "source": "galiprandi/skills",
       "sourceType": "github"
     },
     "google-workspace-cli": {
-      "commit": "9dbe15587d27d4aec65c753ec9ab34cd098785c3",
-      "computedHash": "ee3cdc009bcba5aea1d38ef72b9b5f3af14ce335e34c7e60cff2967c56d23580",
+      "commit": "b5a3e2e209f3add774278d3ec8d80009a025a353",
+      "computedHash": "0917d0fb198113a392ea51035c1eaa8691e6af319ce2aaea6807fc86d41a88e5",
       "skillPath": "google-workspace-cli/SKILL.md",
       "source": "galiprandi/skills",
       "sourceType": "github"
