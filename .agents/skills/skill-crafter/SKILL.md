@@ -102,7 +102,10 @@ navigating a portal). No hard data authored. Procedure + gates suffice.
 No verification ceremony: the output is the action itself.
 
 **Tier 2 — content with hard data** (documents, quotes, calculations,
-anything with dates/names/amounts/numbers). Mandatory final step:
+anything with dates/names/amounts/numbers). Attention: a skill is tier 2
+whenever its output carries hard data TO someone — even if the procedure
+itself feels operational. A quote produced by a portal wizard is still
+tier 2: the numbers reach a client. Mandatory final step:
 
 ```
 FINAL STEP — VERIFICATION, no delivery without it:
@@ -156,6 +159,17 @@ not — centralize data, duplicate mechanics.
 6. Read `references/template.md` for the skeleton.
 7. End SKILL.md with a `## Lessons` section — empty. User corrections
    get appended there, dated. The capture mechanism is part of the design.
+
+## Splitting or auditing legacy skills: contradictions
+
+Monolithic skills accumulate dated corrections that contradict earlier
+rules. When splitting or auditing, actively hunt them: contradictory
+statements about the same subject are common. Resolution rule: the newer
+dated user correction wins. Document the resolution inline where the
+corrected rule lives ("this replaces the earlier rule that said X") —
+otherwise the loser survives in some reference and resurfaces. Related:
+when several legacy rules overlap, distill them into fewer lines —
+concatenating overlapping rules breeds dilution, not reinforcement.
 
 ## Auditing an existing skill
 

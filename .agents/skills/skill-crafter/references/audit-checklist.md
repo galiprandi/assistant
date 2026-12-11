@@ -48,6 +48,13 @@ rewrite the audited skill uninvited.
 - [ ] Do recurring calculations have permanent scripts in scripts/?
 - [ ] Do coefficient-bearing scripts print a validity date?
 
+## Contradictions (legacy skills especially)
+
+- [ ] Are there contradictory statements about the same subject? (dated
+  corrections often contradict earlier rules — search for repeated topics)
+- [ ] If a correction superseded an earlier rule, is the resolution
+  documented inline, or does the losing rule still live somewhere?
+
 ## Memory
 
 - [ ] Is there a Lessons section receiving dated user corrections?
